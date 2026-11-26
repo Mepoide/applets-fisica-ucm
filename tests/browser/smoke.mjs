@@ -144,6 +144,39 @@ for (const slug of slugs) {
   if (!okOv) failures++;
   await page.close();
 }
+// Analytics: no request ever reaches GoatCounter from tests; with the ?gctest hook and a stubbed
+// count.js, the wiring sends one page view per route and the two events, each once per visit.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  let real = 0;
+  await page.route('**/*', (route) => {
+    const u = route.request().url();
+    if (u.startsWith('https://gc.zgo.at/count.js')) return route.fulfill({ contentType: 'application/javascript', body: 'window.__gc = []; window.goatcounter.count = (o) => window.__gc.push(o);' });
+    if (/goatcounter\.com|gc\.zgo\.at/.test(u)) { real++; return route.abort(); }
+    return route.continue();
+  });
+  const slug = REGISTRY[0].slug;
+  await page.goto(`${BASE}/index.html?gctest=1#/`, { waitUntil: 'networkidle' });
+  await page.evaluate((h) => { location.hash = h; }, `#/${slug}`);
+  await page.waitForSelector('button.primary'); await page.waitForSelector('.theory-sections details.sec summary', { timeout: 15000 });
+  await page.click('button.primary'); await page.click('button.primary');
+  const q = page.locator('.theory-sections details.sec > summary').nth(3);
+  await q.click(); await q.click(); await q.click();
+  await page.evaluate(() => { location.hash = '#/s/dc'; }); await page.waitForTimeout(500);
+  const calls = await page.evaluate(() => window.__gc || []);
+  const paths = calls.map((c) => `${c.event ? 'E ' : 'P '}${c.path}`);
+  const want = ['P /curso/', `P /curso/${slug}`, `E iniciar/${slug}`, 'P /curso/s/dc'];
+  const theory = calls.filter((c) => c.event && c.path.startsWith(`teoria/${slug}/`));
+  const okA = want.every((w) => paths.includes(w)) && paths.filter((p) => p === `E iniciar/${slug}`).length === 1 && theory.length === 1 && real === 0;
+  // and the normal (automated) browser sends nothing at all
+  const plain = await browser.newPage();
+  let sent = 0; plain.on('request', (r) => { if (/goatcounter|gc\.zgo\.at/.test(r.url())) sent++; });
+  await plain.goto(`${BASE}/index.html#/${slug}`, { waitUntil: 'networkidle' }); await plain.close();
+  const ok = okA && sent === 0;
+  console.log(`${ok ? 'OK  ' : 'FAIL'} analytics calls=[${paths.join(', ')}] real=${real} sentByAutomatedBrowser=${sent}`);
+  if (!ok) failures++;
+  await page.close();
+}
 await browser.close();
 server?.kill();
 process.exit(failures ? 1 : 0);
