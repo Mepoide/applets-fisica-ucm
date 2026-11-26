@@ -55,10 +55,12 @@ export function mount(root, { root: base = '../..' } = {}) {
   function draw() {
     const x = T / Theta;
     plot.setScales(0, 2.5, 0, 3.3); plot.clear();
-    plot.color('#999'); plot.line(0, 3, 2.5, 3);
     const xs = Array.from({ length: 300 }, (_, i) => 0.002 + 2.5 * i / 299);
-    if (pL.get()) { plot.color('rgba(40,160,60,0.8)'); plot.polyline(xs, xs.map((u) => Math.min(3.3, Db.cLowT(u, 1)))); }
-    if (pE.get()) { plot.ctx.setLineDash([4, 4]); plot.color('#1f4e9c'); plot.polyline(xs, xs.map((u) => Db.cEinstein(u, 1))); plot.ctx.setLineDash([]); }
+    plot.theory(() => {
+      plot.color('#999'); plot.line(0, 3, 2.5, 3);
+      if (pL.get()) { plot.color('rgba(40,160,60,0.8)'); plot.polyline(xs, xs.map((u) => Math.min(3.3, Db.cLowT(u, 1)))); }
+      if (pE.get()) { plot.ctx.setLineDash([4, 4]); plot.color('#1f4e9c'); plot.polyline(xs, xs.map((u) => Db.cEinstein(u, 1))); }
+    });
     plot.color('#222'); plot.lineWidth(2); plot.polyline(xs, xs.map((u) => Db.cDebye(u, 1))); plot.lineWidth(1);
     plot.color('rgba(181,40,30,0.9)'); plot.line(x, 0, x, 3.3); plot.disk(x, Db.cDebye(T, Theta), 0.03);
     plot.end();

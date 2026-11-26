@@ -102,8 +102,10 @@ function mountAB(root, kind) {
       plot.xlabel = 't'; plot.ylabel = 'Δ';
       plot.setScales(from, from + win, -N * 1.05, N * 1.05);
       plot.clear();
-      plot.color('rgba(31,78,156,0.12)'); plot.bar(from, from + win, 3 * sN, -3 * sN);
-      plot.color('rgba(31,78,156,0.25)'); plot.bar(from, from + win, sN, -sN);
+      plot.theory(() => {
+        plot.color('rgba(31,78,156,0.12)'); plot.bar(from, from + win, 3 * sN, -3 * sN);
+        plot.color('rgba(31,78,156,0.25)'); plot.bar(from, from + win, sN, -sN);
+      });
       plot.color('#999'); plot.line(from, 0, from + win, 0);
       plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(1.5);
       const xs = [], ys = []; for (let i = from; i < h.length; i++) { xs.push(i); ys.push(h[i]); }
@@ -118,9 +120,11 @@ function mountAB(root, kind) {
       plot.clear();
       plot.color('rgba(181,40,30,0.7)');
       for (let k = 0; k <= N; k++) if (hist[k] > 0) plot.bar(delta[k] - 0.8, delta[k] + 0.8, hist[k]);
-      plot.color('#1f4e9c'); plot.lineWidth(2);
-      const xs = [], ys = []; for (let k = 0; k <= N; k++) { xs.push(delta[k]); ys.push(p[k]); }
-      plot.polyline(xs, ys); plot.lineWidth(1);
+      plot.theory(() => {
+        plot.color('#1f4e9c'); plot.lineWidth(2);
+        const xs = [], ys = []; for (let k = 0; k <= N; k++) { xs.push(delta[k]); ys.push(p[k]); }
+        plot.polyline(xs, ys);
+      });
       plot.end();
     }
   }

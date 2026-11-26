@@ -64,7 +64,7 @@ export function mount(root, { root: base = '../..' } = {}) {
   }
   function drawPlot() {
     plot.setScales(0.5, kmax + 0.5, 1.4, 2.0); plot.clear();
-    plot.color('#999'); plot.line(0.5, Md.EXACT, kmax + 0.5, Md.EXACT);
+    plot.theory(() => { plot.color('#999'); plot.line(0.5, Md.EXACT, kmax + 0.5, Md.EXACT); });
     const ks = naive.map((_, i) => i + 1);
     plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(1.5); if (ks.length > 1) plot.polyline(ks, naive.map((v) => Math.max(1.4, Math.min(2, v)))); for (let i = 0; i < ks.length; i++) plot.disk(ks[i], Math.max(1.4, Math.min(2, naive[i])), 0.08);
     plot.color('#1f4e9c'); plot.lineWidth(2); if (ks.length > 1) plot.polyline(ks, evjen); for (let i = 0; i < ks.length; i++) plot.disk(ks[i], evjen[i], 0.08); plot.lineWidth(1);

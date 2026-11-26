@@ -97,10 +97,12 @@ export function mount(root, { root: base = '../..' } = {}) {
     hist.color('rgba(181,40,30,0.75)');
     for (let b = 0; b < BINS; b++) hist.bar(b * dv, (b + 1) * dv, shown[b]);
     const expected = M.maxwellBinCounts(state.N, kT, state.m, vmax, BINS);
-    hist.color('#1f4e9c'); hist.lineWidth(2);
-    const xs = [], ys = [];
-    for (let b = 0; b <= 80; b++) { const v = vmax * b / 80; xs.push(v); ys.push(state.N * dv * M.maxwell2D(v, kT, state.m)); }
-    hist.polyline(xs, ys); hist.lineWidth(1);
+    hist.theory(() => {
+      hist.color('#1f4e9c'); hist.lineWidth(2);
+      const xs = [], ys = [];
+      for (let b = 0; b <= 80; b++) { const v = vmax * b / 80; xs.push(v); ys.push(state.N * dv * M.maxwell2D(v, kT, state.m)); }
+      hist.polyline(xs, ys);
+    });
     hist.color('#222');
     hist.label(6, 4, (pAvg.get() ? i18n.t('maxwell.legend.avg') : i18n.t('maxwell.legend.hist')) + ' / ' + i18n.t('maxwell.legend.maxwell'));
     hist.end();

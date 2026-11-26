@@ -77,7 +77,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     map.end();
     const kmax = Math.max(20, k + 2), ymax = Math.max(3, ...history.slice(-50).map((h) => h[1])) * 1.1;
     plot.setScales(0, kmax, 0, Math.min(ymax, 60)); plot.clear();
-    plot.color('#1f4e9c'); plot.line(0, 1, kmax, 1);
+    plot.theory(() => { plot.color('#1f4e9c'); plot.line(0, 1, kmax, 1); });
     plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(2); plot.polyline(history.map((h) => h[0]), history.map((h) => Math.min(h[1], 60))); plot.lineWidth(1);
     plot.end();
     const chi = history[history.length - 1][1], frac = B.fractionInDisk(pts);

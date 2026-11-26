@@ -70,8 +70,10 @@ export function mount(root, { root: base = '../..' } = {}) {
     const h = state.history, T = O.recurrenceTime(state), lnM = Math.log(M);
     const tmax = Math.max(50, Number.isFinite(T) ? T * 1.1 : 0, state.t * 1.05);
     plot.setScales(0, tmax, 0, 1.1); plot.clear();
-    plot.color('#1f4e9c'); plot.line(0, O.expectedEntropy(state.N, M) / lnM, tmax, O.expectedEntropy(state.N, M) / lnM);
-    if (Number.isFinite(T)) { plot.color('rgba(40,160,60,0.8)'); plot.line(T, 0, T, 1.1); }
+    plot.theory(() => {
+      plot.color('#1f4e9c'); plot.line(0, O.expectedEntropy(state.N, M) / lnM, tmax, O.expectedEntropy(state.N, M) / lnM);
+      if (Number.isFinite(T)) { plot.color('rgba(40,160,60,0.8)'); plot.line(T, 0, T, 1.1); }
+    });
     const stride = Math.max(1, Math.floor(h.length / 800)), xs = [], ys = [];
     for (let i = 0; i < h.length; i += stride) { xs.push(h[i][0]); ys.push(h[i][1] / lnM); }
     plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(1.5); if (xs.length > 1) plot.polyline(xs, ys); plot.lineWidth(1);

@@ -75,9 +75,11 @@ export function mount(root, { root: base = '../..' } = {}) {
     const tmax = Math.max(50, Math.max(3 / rates.kK, t * 1.05));
     plot.setScales(0, tmax, 0, N0 * 1.05); plot.clear();
     const curve = (k, color, dash, w) => { plot.color(color); plot.lineWidth(w); plot.ctx.setLineDash(dash); const xs = [], ys = []; for (let i = 0; i <= 200; i++) { const tt = tmax * i / 200; xs.push(tt); ys.push(N0 * Math.exp(-k * tt)); } plot.polyline(xs, ys); plot.ctx.setLineDash([]); plot.lineWidth(1); };
-    curve(rates.kC, 'rgba(31,78,156,0.6)', [4, 4], 1);
-    curve(rates.kA, '#888', [], 1);
-    curve(rates.kK, '#1f4e9c', [], 2);
+    plot.theory(() => {
+      curve(rates.kC, 'rgba(31,78,156,0.6)', [4, 4], 1);
+      curve(rates.kA, '#888', [], 1);
+      curve(rates.kK, '#1f4e9c', [], 2);
+    });
     plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(1.5);
     const stride = Math.max(1, Math.floor(h.length / 600)), xs2 = [], ys2 = [];
     for (let i = 0; i < h.length; i += stride) { xs2.push(h[i][0]); ys2.push(h[i][1]); }

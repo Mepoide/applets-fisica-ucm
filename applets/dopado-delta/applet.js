@@ -68,7 +68,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     pp.end();
     pl.setScales(0, 10.5, Math.max(DD.depth(10) * 0.5, -120), 2); pl.clear();
     pl.color('#999'); pl.line(0, 0, 10.5, 0);
-    pl.ctx.setLineDash([4, 4]); pl.color('#888'); const nx = Array.from({ length: 100 }, (_, i) => 0.3 + 10.2 * i / 99); pl.polyline(nx, nx.map((n) => Math.max(pl.ymin, DD.depth(n)))); pl.ctx.setLineDash([]);
+    pl.theory(() => { pl.ctx.setLineDash([4, 4]); pl.color('#888'); const nx = Array.from({ length: 100 }, (_, i) => 0.3 + 10.2 * i / 99); pl.polyline(nx, nx.map((n) => Math.max(pl.ymin, DD.depth(n)))); });
     for (let i = 0; i < 6; i++) { const pts = curve.filter((p) => p.E[i] != null); if (pts.length) { pl.color(cols[i]); pl.polyline(pts.map((p) => p.ND), pts.map((p) => p.E[i])); pts.forEach((p) => pl.disk(p.ND, p.E[i], 0.08)); } }
     pl.color('#222'); pl.line(ND, pl.ymin, ND, 2);
     pl.end();

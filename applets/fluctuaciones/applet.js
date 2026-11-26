@@ -89,7 +89,7 @@ export function mount(root, { root: base = '../..', embedded = false } = {}) {
       const xs = [], ys = [];
       for (let i = from; i < n; i++) { xs.push(i); ys.push(S[i]); }
       if (xs.length > 1) graph.polyline(xs, ys);
-      graph.color('rgba(31,78,156,0.6)'); graph.line(from, e.lambda, from + win, e.lambda);
+      graph.theory(() => { graph.color('rgba(31,78,156,0.6)'); graph.line(from, e.lambda, from + win, e.lambda); });
       graph.end();
     } else if (mode === 'hist') {
       const st = F.occupationStats(S);
@@ -99,10 +99,13 @@ export function mount(root, { root: base = '../..', embedded = false } = {}) {
       graph.clear();
       graph.color('rgba(181,40,30,0.7)');
       if (n) for (let k = 0; k <= Math.min(kmax, st.max); k++) graph.bar(k + 0.1, k + 0.9, st.histogram[k] / n);
-      const xs = [], yp = [], yb = [];
-      for (let k = 0; k <= kmax; k++) { xs.push(k + 0.5); yp.push(e.poisson[k]); yb.push(e.binomial[k]); }
-      graph.color('#1f4e9c'); graph.lineWidth(2); graph.polyline(xs, yp);
-      graph.color('#222'); graph.polyline(xs, yb); graph.lineWidth(1);
+      graph.theory(() => {
+        const xs = [], yp = [], yb = [];
+        for (let k = 0; k <= kmax; k++) { xs.push(k + 0.5); yp.push(e.poisson[k]); yb.push(e.binomial[k]); }
+        graph.color('#1f4e9c'); graph.lineWidth(2); graph.polyline(xs, yp);
+        graph.color('#222'); graph.polyline(xs, yb);
+      });
+      graph.color('#222');
       graph.label(6, 4, i18n.t('fluct.legend.hist'));
       graph.end();
     } else {

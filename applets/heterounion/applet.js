@@ -59,15 +59,16 @@ export function mount(root, { root: base = '../..' } = {}) {
     pu.color('#666'); pu.line(0, 0, 8, 8); pu.color('rgba(120,120,120,0.15)'); pu.bar(0, 8, 8, 0, false);
     const b = pb.get(), us = uni.us.filter((_, i) => i % 2 === 0), ex = uni.chi[0].filter((_, i) => i % 2 === 0), exm = Math.max(...ex);
     pu.color('rgba(40,160,60,0.9)'); pu.line(0, uni.eps[0], 8, uni.eps[0]); pu.lineWidth(2); pu.polyline(us, ex.map((c) => uni.eps[0] + 2.5 * c / exm)); pu.lineWidth(1);
-    const trm = Math.max(...us.map((u) => HJ.trial(u, b))); pu.color('rgba(31,78,156,0.9)'); pu.polyline(us, us.map((u) => HJ.variationalEnergy(b) + 2.5 * HJ.trial(u, b) / trm));
+    pu.theory(() => { const trm = Math.max(...us.map((u) => HJ.trial(u, b))); pu.color('rgba(31,78,156,0.9)'); pu.polyline(us, us.map((u) => HJ.variationalEnergy(b) + 2.5 * HJ.trial(u, b) / trm)); });
     // inset E(b)
     const bx = (bb) => 4.5 + 3.3 * (bb - 0.3) / 1.1, by = (E) => 4.8 + 2.8 * (E - 2.3) / 1.2;
-    pu.color('#aaa'); pu.rect(4.5, 4.8, 3.3, 2.8); const bs = Array.from({ length: 60 }, (_, i) => 0.3 + 1.1 * i / 59); pu.color('rgba(31,78,156,0.8)'); pu.polyline(bs.map(bx), bs.map((bb) => by(Math.min(3.5, HJ.variationalEnergy(bb))))); pu.color('rgba(40,160,60,0.8)'); pu.line(bx(0.3), by(HJ.AIRY1), bx(1.4), by(HJ.AIRY1)); pu.color('#b5281e'); pu.disk(bx(b), by(Math.min(3.5, HJ.variationalEnergy(b))), 0.1); pu.color('#444'); pu.text(4.6, 7.4, 'E(b)', { font: '12px system-ui' });
+    pu.color('#aaa'); pu.rect(4.5, 4.8, 3.3, 2.8); pu.color('rgba(40,160,60,0.8)'); pu.line(bx(0.3), by(HJ.AIRY1), bx(1.4), by(HJ.AIRY1));
+    pu.theory(() => { const bs = Array.from({ length: 60 }, (_, i) => 0.3 + 1.1 * i / 59); pu.color('rgba(31,78,156,0.8)'); pu.polyline(bs.map(bx), bs.map((bb) => by(Math.min(3.5, HJ.variationalEnergy(bb))))); pu.color('#b5281e'); pu.disk(bx(b), by(Math.min(3.5, HJ.variationalEnergy(b))), 0.1); }); pu.color('#444'); pu.text(4.6, 7.4, 'E(b)', { font: '12px system-ui' });
     pu.end();
     const zmin = g.zs[0], zmax = Math.min(g.zs[g.zs.length - 1], 8 * g.Lsc), top = Math.max(g.V0 * 1000 * 1.1, 4 * g.Esc * 1000);
     pg.setScales(zmin, zmax, 0, top); pg.clear();
     pg.color('rgba(120,120,120,0.15)'); pg.bar(zmin, 0, top); pg.color('#666'); pg.polyline(g.zs, g.V.map((v) => Math.min(top, v * 1000)));
-    pg.ctx.setLineDash([4, 4]); pg.color('#888'); pg.line(0, g.Einf * 1000, zmax, g.Einf * 1000); pg.ctx.setLineDash([]);
+    pg.theory(() => { pg.ctx.setLineDash([4, 4]); pg.color('#888'); pg.line(0, g.Einf * 1000, zmax, g.Einf * 1000); });
     const cols = ['rgba(40,160,60,0.9)', 'rgba(220,130,20,0.9)', 'rgba(31,78,156,0.9)'];
     g.E.forEach((E, i) => { pg.color(cols[i]); pg.line(zmin, E * 1000, zmax, E * 1000); const pm = Math.max(...g.psi[i].map(Math.abs)); pg.lineWidth(i === 0 ? 2 : 1); pg.polyline(g.zs, Array.from(g.psi[i], (c) => E * 1000 + g.Esc * 1000 * 0.9 * c / pm)); pg.lineWidth(1); });
     pg.end();

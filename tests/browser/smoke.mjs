@@ -162,7 +162,19 @@ for (const slug of slugs) {
       return kind;
     });
     await page.waitForTimeout(900);
-    const calls = await page.evaluate(() => [...document.querySelectorAll('canvas.plot')].reduce((a, c) => a + (c.__plot?.theoryCalls ?? 0), 0));
+    const countCalls = () => page.evaluate(() => [...document.querySelectorAll('canvas.plot')].reduce((a, c) => a + (c.__plot?.theoryCalls ?? 0), 0));
+    let calls = await countCalls();
+    // Some experiments show their theory in a secondary view: try every option of every selector.
+    if (calls === 0) {
+      const nsel = await page.evaluate(() => document.querySelectorAll('.params select').length);
+      for (let k = 0; k < nsel && calls === 0; k++) {
+        const vals = await page.evaluate((k) => [...document.querySelectorAll('.params select')[k].options].map((o) => o.value), k);
+        for (const v of vals) {
+          await page.evaluate(([k, v]) => { const s = document.querySelectorAll('.params select')[k]; s.value = v; s.dispatchEvent(new Event('change', { bubbles: true })); }, [k, v]);
+          await page.waitForTimeout(500); calls = await countCalls(); if (calls > 0) break;
+        }
+      }
+    }
     if (info === 'b' || info === 'c') { slugsBC.push(r.slug); if (calls === 0) noTheory.push(r.slug); }
   }
   const okT = noTheory.length === 0;

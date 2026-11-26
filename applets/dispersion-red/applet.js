@@ -57,8 +57,10 @@ export function mount(root, { root: base = '../..' } = {}) {
   function step() { if (k >= Es.length) { loop.pause(); return; } const x = Float64Array.from({ length: N }, (_, i) => (i + 1) * L), lv = new Float64Array(N).fill(lam); for (let j = 0; j < 60 && k < Es.length; j++, k++) Ts[k] = D.transmission(lv, x, Es[k]); }
   function draw() {
     pT.setScales(0, Emax, 0, 1.05); pT.clear();
-    pT.color('rgba(31,78,156,0.12)');
-    for (let i = 0; i + 1 < edges.length + 1; i += 2) { const a = edges[i] ?? 0, b = edges[i + 1] ?? Emax; if (D.inBand(0.5 * (Math.max(0, a) + Math.min(Emax, b)), lam, L)) pT.bar(Math.max(0, a), Math.min(Emax, b), 1.05); }
+    pT.theory(() => {
+      pT.color('rgba(31,78,156,0.12)');
+      for (let i = 0; i + 1 < edges.length + 1; i += 2) { const a = edges[i] ?? 0, b = edges[i + 1] ?? Emax; if (D.inBand(0.5 * (Math.max(0, a) + Math.min(Emax, b)), lam, L)) pT.bar(Math.max(0, a), Math.min(Emax, b), 1.05); }
+    });
     const xs = [], ys = []; for (let i = 0; i < k; i++) { xs.push(Es[i]); ys.push(Ts[i]); }
     pT.color('rgba(181,40,30,0.9)'); pT.lineWidth(1.5); if (xs.length > 1) pT.polyline(xs, ys); pT.lineWidth(1);
     pT.end();

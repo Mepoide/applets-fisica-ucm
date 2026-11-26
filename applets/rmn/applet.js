@@ -67,10 +67,10 @@ export function mount(root, { root: base = '../..' } = {}) {
     const pick = (k) => tr.filter((_, i) => i % stride === 0).map((r) => r[k]), tt = tr.filter((_, i) => i % stride === 0).map((r) => r[0]);
     pt.color('rgba(181,40,30,0.85)'); pt.polyline(tt, pick(1)); pt.color('rgba(220,130,20,0.85)'); pt.polyline(tt, pick(2));
     pt.color('#1f4e9c'); pt.lineWidth(1.5); pt.polyline(tt, pick(3)); pt.color('#222'); pt.polyline(tt, tr.filter((_, i) => i % stride === 0).map((r) => Math.hypot(r[1], r[2]))); pt.lineWidth(1);
-    pt.ctx.setLineDash([4, 4]); pt.color('#666'); const fx = [], fy = []; for (let i = 0; i <= 100; i++) { const t = tmax * i / 100; fx.push(t); fy.push(Math.exp(-t)); } pt.polyline(fx, fy); pt.ctx.setLineDash([]);
+    pt.theory(() => { pt.ctx.setLineDash([4, 4]); pt.color('#666'); const fx = [], fy = []; for (let i = 0; i <= 100; i++) { const t = tmax * i / 100; fx.push(t); fy.push(Math.exp(-t)); } pt.polyline(fx, fy); pt.ctx.setLineDash([]); });
     // absorption line inset at the right 25%
     const W0 = tmax * 0.72, W1 = tmax * 0.98, ws = Array.from({ length: 80 }, (_, i) => s.alpha * (0.5 + i / 79)), ab = R.absorption(s.alpha, ws);
-    pt.color('rgba(31,78,156,0.9)'); pt.polyline(ws.map((w) => W0 + (W1 - W0) * (w - ws[0]) / (ws[ws.length - 1] - ws[0])), ab.map((a) => -1.05 + 0.5 * a));
+    pt.theory(() => { pt.color('rgba(31,78,156,0.9)'); pt.polyline(ws.map((w) => W0 + (W1 - W0) * (w - ws[0]) / (ws[ws.length - 1] - ws[0])), ab.map((a) => -1.05 + 0.5 * a)); });
     pt.color('rgba(40,160,60,0.8)'); const wx = W0 + (W1 - W0) * (s.omega - ws[0]) / (ws[ws.length - 1] - ws[0]); if (wx > W0 && wx < W1) pt.line(wx, -1.05, wx, -0.5);
     pt.end();
     const mp = R.transverse(s.m), fid = Math.exp(-s.t);

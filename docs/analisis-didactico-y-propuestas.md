@@ -75,9 +75,9 @@ Ordenado por relación valor/esfuerzo. Lo primero ya está hecho; lo segundo es 
 
 1. **Hecho: etiqueta del tipo de comparación en cada panel** (A, B, C según 2.2) y **sección de preguntas en cada ficha**. Queda la revisión de ambas por los autores.
 2. **Revisión de textos por los autores**: preguntas, clasificación A/B/C y las decisiones físicas listadas en 2.3. Es la tarea con más valor por hora de las que quedan.
-3. **Modo "predice primero".** La curva teórica y los indicadores quedan ocultos hasta que el alumno introduce su predicción (un número o un boceto con el ratón) o pulsa "mostrar". Dos o tres días; afecta a todos los experimentos a través del panel común.
+3. **Hecho (26 de noviembre): modo "predice primero".** Un botón en la cabecera oculta en todos los experimentos la curva teórica y los indicadores de acuerdo hasta que el alumno escribe su predicción y pulsa "Mostrar teoría". Se ha marcado qué es teoría en cada una de las gráficas de los 46 experimentos.
 4. **Barras de error e incertidumbre** en los indicadores de tipo B (bloques, bootstrap). Dos o tres días.
-5. **Exportación de datos** (CSV de la curva medida y la teórica) para que la simulación sirva de "instrumento" en prácticas con análisis posterior en hoja de cálculo o Python. Un día.
+5. **Hecho: exportación de datos.** Cada gráfica con ejes tiene un botón "Descargar datos (CSV)" con las series medidas y teóricas que muestra en ese momento, para analizarlas en una hoja de cálculo o en Python.
 6. **Cuaderno de laboratorio**: guardar en el navegador los parámetros y resultados de cada sesión, con un informe imprimible. Una semana.
 7. **Datos reales en Absorción 2D**. Depende de la disponibilidad de los datos.
 8. **Versión para alumnos**: retirar la sección de autores de las fichas y decidir qué fichas de "Pruebas" se conservan.
@@ -142,6 +142,10 @@ Criterios: que llenen un hueco conceptual del curso, que tengan una comparación
 | **Versión descargable** | Un ZIP autocontenido para usar sin red en un aula | Bajo |
 
 ---
+
+### Estado a 26 de noviembre de 2026
+
+Además de lo marcado como hecho arriba, se han desarrollado tres de las simulaciones propuestas en la sección 4, con teoría exacta y tests: el **trinquete browniano intermitente** (Sistemas fuera del Equilibrio 13), los **juegos de Parrondo** (14) y el **paquete de ondas dependiente del tiempo** con Crank–Nicolson (Dispositivos Cuánticos 11). La web tiene además estadísticas de uso anónimas y sin cookies, con panel público en <https://mepoide.goatcounter.com>.
 
 ## 5. Recomendación
 

@@ -62,7 +62,7 @@ export function mountDOS(root, { root: base = '../..', kind, slug } = {}) {
     for (let i = 0; i < 40 && i < masses.length; i++) { chain.color('#999'); if (i) chain.line(i - 1 + 0.5, 0, i + 0.5, 0); chain.color(masses[i] === 1 ? '#1f4e9c' : '#b5281e'); chain.disk(i + 0.5, 0, masses[i] === 1 ? 0.18 : 0.18 * Math.min(2, Math.sqrt(masses[i]))); }
     chain.end();
     plot.setScales(0, 2.2, 0, 1.02); plot.clear();
-    plot.color('#999'); plot.lineWidth(1.5); plot.polyline(ws, ws.map(Ch.monatomicIDOS));
+    plot.theory(() => { plot.color('#999'); plot.lineWidth(1.5); plot.polyline(ws, ws.map(Ch.monatomicIDOS)); });
     const xs = [], ys = []; for (let i = 0; i < computed; i++) { xs.push(ws[i]); ys.push(idos[i]); }
     plot.color('rgba(181,40,30,0.9)'); plot.lineWidth(2); if (xs.length > 1) plot.polyline(xs, ys); plot.lineWidth(1);
     plot.end();

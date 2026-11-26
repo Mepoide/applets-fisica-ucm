@@ -28,7 +28,7 @@ test('registry entries are complete and unique', () => {
     const nums = experimentsOf(s.id).map((r) => r.sections[s.id]);
     assert.equal(new Set(nums).size, nums.length, `duplicate numbers in ${s.id}`);
   }
-  assert.ok(PAGES.length === 4 && experimentsOf('sfe').length === 12);
+  assert.ok(PAGES.length === 4 && experimentsOf('sfe').length === 14 && experimentsOf('dc').length === 11);
 });
 
 test('splitSections splits Markdown by level-2 headings keeping the intro', () => {

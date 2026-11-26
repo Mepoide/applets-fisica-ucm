@@ -66,7 +66,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const amp = Math.min(2, (emax - emin) * 0.2) / Math.max(...C.map(Math.abs)); ps.lineWidth(2); ps.polyline(Array.from({ length: N }, (_, n) => n + 0.5), Array.from(C, (c) => Es[j] + amp * c)); ps.lineWidth(1);
     ps.end();
     pq.setScales(0, N + 1, Math.min(-2.2, Es[0] - 0.2), Math.max(2.2, Es[N - 1] + 0.2)); pq.clear();
-    pq.color('rgba(120,120,120,0.7)'); const ref = TB.periodicEnergies(N); pq.polyline(ref.map((_, k) => k + 1), ref);
+    pq.theory(() => { pq.color('rgba(120,120,120,0.7)'); const ref = TB.periodicEnergies(N); pq.polyline(ref.map((_, k) => k + 1), ref); });
     pq.color('rgba(31,78,156,0.8)'); Es.forEach((E, k) => pq.disk(k + 1, E, Math.max(0.15, (N + 1) / 150)));
     pq.color('#b5281e'); pq.disk(j + 1, Es[j], Math.max(0.3, (N + 1) / 80));
     pq.end();

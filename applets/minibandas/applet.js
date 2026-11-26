@@ -62,14 +62,14 @@ export function mount(root, { root: base = '../..' } = {}) {
     const { V0 } = MB.materials(x), top = V0 * 1.2 * 1000;
     pb.setScales(0.5, 10, 0, top); pb.clear();
     pb.color('#999'); pb.line(0.5, V0 * 1000, 10, V0 * 1000);
-    const E1 = MB.isolatedLevel(x, dp); if (E1) { pb.color('rgba(40,160,60,0.8)'); pb.line(0.5, E1 * 1000, 10, E1 * 1000); }
+    const E1 = MB.isolatedLevel(x, dp); if (E1) pb.theory(() => { pb.color('rgba(40,160,60,0.8)'); pb.line(0.5, E1 * 1000, 10, E1 * 1000); });
     const wbar = 0.25 / 2;
-    curve.forEach((p) => { pb.color('rgba(31,78,156,0.6)'); p.kp.forEach(([a, b]) => pb.bar(p.db / 10 - wbar, p.db / 10 + wbar, b * 1000, a * 1000)); pb.color('rgba(181,40,30,0.5)'); p.dl.forEach(([a, b]) => pb.bar(p.db / 10 - wbar * 0.4, p.db / 10 + wbar * 0.4, b * 1000, a * 1000)); });
+    curve.forEach((p) => { pb.color('rgba(31,78,156,0.6)'); p.kp.forEach(([a, b]) => pb.bar(p.db / 10 - wbar, p.db / 10 + wbar, b * 1000, a * 1000)); pb.theory(() => { pb.color('rgba(181,40,30,0.5)'); p.dl.forEach(([a, b]) => pb.bar(p.db / 10 - wbar * 0.4, p.db / 10 + wbar * 0.4, b * 1000, a * 1000)); }); });
     pb.color('#222'); pb.line(db / 10, 0, db / 10, top);
     pb.end();
     pd.setScales(0, 1, 0, top); pd.clear();
     const drawDisp = (f, col) => { for (const [a, b] of MB.bands(f, 1e-4, V0 * 1.2)) { const Es = Array.from({ length: 120 }, (_, i) => a + (b - a) * (i + 0.5) / 120), Ks = Es.map((E) => MB.blochK(f, E)); pd.color(col); pd.lineWidth(2); pd.polyline(Ks, Es.map((E) => E * 1000)); pd.lineWidth(1); } };
-    drawDisp((E) => MB.deltaRHS(E, x, dp, db), 'rgba(181,40,30,0.8)'); drawDisp((E) => MB.kpRHS(E, x, dp, db), 'rgba(31,78,156,0.9)');
+    pd.theory(() => drawDisp((E) => MB.deltaRHS(E, x, dp, db), 'rgba(181,40,30,0.8)')); drawDisp((E) => MB.kpRHS(E, x, dp, db), 'rgba(31,78,156,0.9)');
     pd.color('#999'); pd.line(0, V0 * 1000, 1, V0 * 1000);
     pd.end();
     ui.readout.textContent = i18n.t('mb.readout', { x: x.toFixed(2), dp: (dp / 10).toFixed(1), db: (db / 10).toFixed(2), L: ((dp + db) / 10).toFixed(2), V0: (V0 * 1000).toFixed(0), E1: E1 ? (E1 * 1000).toFixed(1) : '–', bands: kp.filter(([a]) => a < V0).map(([a, b]) => `[${(a * 1000).toFixed(0)}, ${(b * 1000).toFixed(0)}]`).join(' '), w: kp.length ? ((kp[0][1] - kp[0][0]) * 1000).toFixed(1) : '–' });

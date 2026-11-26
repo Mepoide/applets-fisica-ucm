@@ -73,10 +73,12 @@ export function mount(root, { root: base = '../..' } = {}) {
   function drawPlot() {
     const ymax = Math.max(1.2, ...cs, ...kept.flatMap((q) => q.cs)) * 1.1;
     plot.setScales(0.5, 5, 0, Math.min(ymax, 4)); plot.clear();
-    plot.color('rgba(40,160,60,0.6)'); plot.line(I.TC2D, 0, I.TC2D, 4);
-    const grid = Array.from({ length: 300 }, (_, i) => 0.5 + 4.5 * i / 299);
-    plot.color('#999'); plot.lineWidth(1.5); plot.polyline(grid, grid.map(I.c1D));
-    plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(grid, grid.map((T) => Math.min(4, I.c2D(T)))); plot.lineWidth(1);
+    plot.theory(() => {
+      plot.color('rgba(40,160,60,0.6)'); plot.line(I.TC2D, 0, I.TC2D, 4);
+      const grid = Array.from({ length: 300 }, (_, i) => 0.5 + 4.5 * i / 299);
+      plot.color('#999'); plot.lineWidth(1.5); plot.polyline(grid, grid.map(I.c1D));
+      plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(grid, grid.map((T) => Math.min(4, I.c2D(T))));
+    });
     for (const q of kept) { plot.color('rgba(181,40,30,0.35)'); plot.polyline(q.Ts, q.cs); plot.label(6, 4 + 18 * kept.indexOf(q), `${q.Nx}×${q.Ny}`); }
     plot.color('rgba(181,40,30,0.9)'); plot.lineWidth(2); if (k > 1) plot.polyline(Ts.slice(0, k), cs); plot.lineWidth(1);
     for (let i = 0; i < k; i++) plot.disk(Ts[i], cs[i], 0.02);

@@ -60,12 +60,12 @@ export function mount(root, { root: base = '../..' } = {}) {
   function draw() {
     const T = trans();
     pT.setScales(0, 2, 0, 1.05); pT.clear();
-    pT.color('#999'); pT.polyline([0, 2, 2], [1, 1, 0]);
+    pT.theory(() => { pT.color('#999'); pT.polyline([0, 2, 2], [1, 1, 0]); });
     pT.color('rgba(181,40,30,0.9)'); pT.lineWidth(2); if (done) pT.polyline(ws, T); pT.lineWidth(1);
     pT.end();
     const ks = done ? thetas.map((th) => Ch.conductivity(T, ws, th)) : [];
     pK.setScales(0, 2, 0, 1.05); pK.clear();
-    pK.color('#999'); pK.line(0, 1, 2, 1);
+    pK.theory(() => { pK.color('#999'); pK.line(0, 1, 2, 1); });
     pK.color('#1f4e9c'); pK.lineWidth(2); if (done) pK.polyline(thetas, ks); pK.lineWidth(1);
     pK.end();
     let Tm = 0, cnt = 0; for (let j = 1; j < ws.length - 1; j++) { Tm += T[j]; cnt++; } Tm = cnt ? Tm / cnt : 0;

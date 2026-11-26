@@ -65,7 +65,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     mag.setScales(from, from + win, -1.05, 1.05); mag.clear();
     mag.color('#999'); mag.line(from, 0, from + win, 0);
     const m0 = Is.onsagerM(st.K);
-    if (m0 > 0) { mag.color('#1f4e9c'); mag.lineWidth(2); mag.line(from, m0, from + win, m0); mag.line(from, -m0, from + win, -m0); mag.lineWidth(1); }
+    mag.theory(() => { if (m0 > 0) { mag.color('#1f4e9c'); mag.lineWidth(2); mag.line(from, m0, from + win, m0); mag.line(from, -m0, from + win, -m0); } });
     const xs = [], ys = []; for (let i = Math.max(0, h.length - win); i < h.length; i++) { xs.push(h[i][0]); ys.push(h[i][1]); }
     mag.color('rgba(181,40,30,0.85)'); if (xs.length > 1) mag.polyline(xs, ys);
     if (mabsN) { const mabs = mabsAcc / mabsN; mag.color('#b5281e'); mag.lineWidth(3); mag.line(from, mabs, from + win, mabs); mag.lineWidth(1); }

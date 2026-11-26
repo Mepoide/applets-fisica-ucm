@@ -86,11 +86,14 @@ export function mount(root, { root: base = '../..' } = {}) {
     plot.setScales(0, tmax, -N * 1.05, N * 1.05);
     plot.clear();
     plot.color('#999'); plot.line(0, 0, tmax, 0);
-    plot.color('rgba(40,160,60,0.7)'); plot.line(T, -N, T, N);
-    // mean field
-    const xs = [], ys = [];
-    for (let t = 0; t <= tmax; t += Math.max(1, Math.floor(tmax / 400))) { xs.push(t); ys.push(K.meanField(state, t)); }
-    plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(xs, ys);
+    plot.theory(() => {
+      plot.color('rgba(40,160,60,0.7)'); plot.line(T, -N, T, N);
+      // mean field
+      const xs = [], ys = [];
+      for (let t = 0; t <= tmax; t += Math.max(1, Math.floor(tmax / 400))) { xs.push(t); ys.push(K.meanField(state, t)); }
+      plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(xs, ys);
+    });
+    plot.lineWidth(2);
     // simulation
     const h = state.history, from = state.t - h.length + 1;
     const sx = [], sy = []; for (let i = 0; i < h.length; i++) { sx.push(from + i); sy.push(h[i]); }

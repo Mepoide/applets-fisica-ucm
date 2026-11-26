@@ -67,7 +67,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     en.setScales(-zmax, zmax, 0, Etop); en.clear();
     en.color('rgba(120,120,120,0.15)'); en.bar(-zmax, -a / 2, Etop); en.bar(a / 2, zmax, Etop);
     en.color('#666'); en.line(-zmax, V0 * 1000, -a / 2, V0 * 1000); en.line(a / 2, V0 * 1000, zmax, V0 * 1000); en.line(-a / 2, 0, -a / 2, V0 * 1000); en.line(a / 2, 0, a / 2, V0 * 1000);
-    const inf = QW.infiniteLevels(x, a, lv.length); en.ctx.setLineDash([4, 4]); en.color('#888'); for (const E of inf) if (E * 1000 < Etop) en.line(-a / 2, E * 1000, a / 2, E * 1000); en.ctx.setLineDash([]);
+    en.theory(() => { const inf = QW.infiniteLevels(x, a, lv.length); en.ctx.setLineDash([4, 4]); en.color('#888'); for (const E of inf) if (E * 1000 < Etop) en.line(-a / 2, E * 1000, a / 2, E * 1000); });
     const gap = lv.length > 1 ? Math.min(...lv.slice(1).map((l, i) => l.E - lv[i].E)) * 1000 : V0 * 500, amp = Math.min(gap * 0.45, V0 * 1000 * 0.2);
     lv.forEach((l) => { const E = l.E * 1000; en.color(l.parity === 'even' ? 'rgba(181,40,30,0.9)' : 'rgba(220,130,20,0.9)'); en.line(-zmax, E, zmax, E); const f = QW.envelope(l, x, a, zs); en.lineWidth(1.8); en.polyline(zs, f.map((v) => E + amp * v)); en.lineWidth(1); });
     en.end();

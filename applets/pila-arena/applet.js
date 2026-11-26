@@ -106,12 +106,12 @@ export function mount(root, { root: base = '../..' } = {}) {
       graph.clear();
       graph.color('rgba(181,40,30,0.75)');
       for (let b = 0; b < s.length; b++) graph.disk(Math.log10(s[b]), Math.log10(p[b]), 0.03);
-      if (s.length > 1) {
+      if (s.length > 1) graph.theory(() => {
         graph.color('#1f4e9c'); graph.lineWidth(2);
         const x0 = Math.log10(s[0]), y0 = Math.log10(p[0]);
         graph.line(x0, y0, x0 + xmax, y0 - 1.55 * xmax); graph.lineWidth(1);
         graph.color('#222'); graph.label(6, 4, i18n.t('pila.legend.slope'));
-      }
+      });
       graph.end();
     }
     const tau = fitExponent(dist.s, dist.p);

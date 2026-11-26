@@ -71,7 +71,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const tx = (T) => zmin + (zmax - zmin) * (Math.max(-8, Math.log10(Math.max(T, 1e-12))) + 8) / 8;
     pTp.color('#bbb'); for (let d = -8; d <= 0; d += 2) { pTp.line(tx(10 ** d), Ebot, tx(10 ** d), Etop); pTp.text(tx(10 ** d), Etop - 10, `10${d ? '⁻' + String(-d).replace(/\d/g, (c) => '⁰¹²³⁴⁵⁶⁷⁸⁹'[c]) : '⁰'}`, { align: 'center', font: '11px system-ui' }); }
     pTp.color('rgba(181,40,30,0.9)'); pTp.lineWidth(1.8); pTp.polyline(Ts.map(tx), Es.map((E) => E * 1000)); pTp.lineWidth(1);
-    const E0 = RT.wellLevel(pw.get(), px.get()); pTp.color('rgba(40,160,60,0.8)'); pTp.line(zmin, E0 * 1000 - Vb * 500, zmax, E0 * 1000 - Vb * 500);
+    const E0 = RT.wellLevel(pw.get(), px.get()); pTp.theory(() => { pTp.color('rgba(40,160,60,0.8)'); pTp.line(zmin, E0 * 1000 - Vb * 500, zmax, E0 * 1000 - Vb * 500); });
     pTp.color('rgba(31,78,156,0.8)'); pTp.line(zmin, pEF.get(), 0, pEF.get()); pTp.line(L, pEF.get() - Vb * 1000, zmax, pEF.get() - Vb * 1000);
     pTp.end();
     pIV.setScales(0, 400, 0, 1.1); pIV.clear();

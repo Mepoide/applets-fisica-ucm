@@ -56,7 +56,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const T = 10 ** logT;
     plot.setScales(-1.5, 4.5, 0, 4); plot.clear();
     const xs = Array.from({ length: 400 }, (_, i) => -1.5 + 6 * i / 399);
-    plot.color('#ccc'); for (const y of [1.5, 2.5, 3.5]) plot.line(-1.5, y, 4.5, y);
+    plot.theory(() => { plot.color('#ccc'); for (const y of [1.5, 2.5, 3.5]) plot.line(-1.5, y, 4.5, y); });
     plot.color('rgba(40,160,60,0.7)'); plot.line(Math.log10(Tr), 0, Math.log10(Tr), 4); plot.line(Math.log10(Tv), 0, Math.log10(Tv), 4);
     plot.ctx.setLineDash([4, 4]);
     plot.color('#1f4e9c'); plot.polyline(xs, xs.map((x) => D.cvRot(10 ** x, Tr)));

@@ -55,7 +55,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const g = pG.get(); eq.update({ gamma: g });
     const Aspec = A.spectrum(ex, Es, g), amax = Math.max(...Aspec, 1e-9);
     spec.setScales(-3.5, 3.5, 0, Math.max(amax * 1.1, 1)); spec.clear();
-    spec.color('rgba(31,78,156,0.12)'); spec.bar(-2, 2, spec.ymax);
+    spec.theory(() => { spec.color('rgba(31,78,156,0.12)'); spec.bar(-2, 2, spec.ymax); });
     spec.color('rgba(31,78,156,0.8)'); for (let j = 0; j < ex.N; j++) spec.bar(ex.E[j] - 0.02, ex.E[j] + 0.02, ex.f[j] / ex.N * spec.ymax * 0.9);
     spec.color('rgba(181,40,30,0.9)'); spec.lineWidth(2); spec.polyline(Es, Array.from(Aspec)); spec.lineWidth(1);
     spec.end();

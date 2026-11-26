@@ -76,7 +76,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     if (pPlot.get() === 'T') {
       const tmax = Math.max(state.T1, state.T2) * 1.25;
       plot.ylabel = 'T'; plot.setScales(0, Lx, 0, tmax); plot.clear();
-      plot.color('#1f4e9c'); plot.lineWidth(2); plot.line(0, state.T1, Lx, state.T2); plot.lineWidth(1);
+      plot.theory(() => { plot.color('#1f4e9c'); plot.lineWidth(2); plot.line(0, state.T1, Lx, state.T2); });
       plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(2);
       const xs = [], ys = []; for (let b = 0; b < p.T.length; b++) if (!Number.isNaN(p.T[b])) { xs.push(p.x[b]); ys.push(p.T[b]); }
       if (xs.length > 1) plot.polyline(xs, ys); plot.lineWidth(1);

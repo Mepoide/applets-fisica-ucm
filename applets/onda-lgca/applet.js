@@ -118,7 +118,7 @@ export function mount(root, { root: base = '../..', embedded = false } = {}) {
     lat.ctx.imageSmoothingEnabled = false;
     lat.drawImage(off, 0, 0, nx, ny * H.S3);
     lat.color('#b5281e'); lat.lineWidth(1.5); lat.disk(state.cx, state.cy, state.holeRadius, false);
-    lat.color('#1f4e9c'); lat.disk(state.cx, state.cy, theory.rf, false); lat.lineWidth(1);
+    lat.theory(() => { lat.color('#1f4e9c'); lat.disk(state.cx, state.cy, theory.rf, false); }); lat.lineWidth(1);
     lat.end();
   }
   function renderProfile() {
@@ -137,11 +137,13 @@ export function mount(root, { root: base = '../..', embedded = false } = {}) {
     prof.clear();
     prof.color('#999'); prof.line(0, 7 * state.f, xs[xs.length - 1], 7 * state.f);
     const rf = theory.rf;
-    if (radial) { prof.color('rgba(31,78,156,0.6)'); prof.line(rf, 0, rf, 7); }
-    else { const c = state.cx; prof.color('rgba(31,78,156,0.6)'); for (const sgn of [-1, 1]) { const x = c + sgn * rf; prof.line(x, 0, x, 7); } }
-    if (radial && pTheory.get()) {
-      prof.color('#1f4e9c'); prof.lineWidth(2.5); prof.polyline(Array.from(theory.rr), Array.from(theory.th, (v) => Math.max(0, Math.min(7, v)))); prof.lineWidth(1);
-    }
+    prof.theory(() => {
+      if (radial) { prof.color('rgba(31,78,156,0.6)'); prof.line(rf, 0, rf, 7); }
+      else { const c = state.cx; prof.color('rgba(31,78,156,0.6)'); for (const sgn of [-1, 1]) { const x = c + sgn * rf; prof.line(x, 0, x, 7); } }
+      if (radial && pTheory.get()) {
+        prof.color('#1f4e9c'); prof.lineWidth(2.5); prof.polyline(Array.from(theory.rr), Array.from(theory.th, (v) => Math.max(0, Math.min(7, v))));
+      }
+    });
     prof.color('#b5281e'); prof.lineWidth(1.5);
     const vx = [], vy = []; for (let i = 0; i < xs.length; i++) if (!Number.isNaN(ys[i])) { vx.push(xs[i]); vy.push(ys[i]); }
     if (vx.length > 1) prof.polyline(vx, vy); prof.lineWidth(1);

@@ -79,7 +79,7 @@ export function mount(root, { root: base = '../..' } = {}) {
   function drawPhase() {
     phase.setScales(-2.4, 2.4, -1.6, 1.6); phase.clear();
     phase.color('#999'); phase.line(-2.4, 0, 2.4, 0); phase.line(0, -1.6, 0, 1.6);
-    phase.color('#1f4e9c'); phase.lineWidth(2); phase.polyline(Array.from(cycle.c1), Array.from(cycle.c2)); phase.lineWidth(1);
+    phase.theory(() => { phase.color('#1f4e9c'); phase.lineWidth(2); phase.polyline(Array.from(cycle.c1), Array.from(cycle.c2)); });
     const tr = state.trail, from = Math.max(0, tr.length - Math.round(3 * period / state.dt));
     const xs = [], ys = []; for (let i = from; i < tr.length; i++) { xs.push(tr[i][0]); ys.push(tr[i][1]); }
     phase.color('rgba(181,40,30,0.85)'); phase.lineWidth(1.5); if (xs.length > 1) phase.polyline(xs, ys); phase.lineWidth(1);

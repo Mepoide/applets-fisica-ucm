@@ -60,11 +60,13 @@ export function mount(root, { root: base = '../..' } = {}) {
     const N = s.N, xmax = Math.max(1.2, fermi ? 1.2 : Math.min(N, Math.max(...can) * 1.15)), ymax = Math.min(LEVELS, Math.max(8, N + 2 + 4 * kT));
     plot.setScales(0, xmax, -0.5, ymax); plot.clear();
     for (let i = 0; i < ymax; i++) { plot.color('#e6e6e6'); plot.line(0, i, xmax, i); }
-    if (fermi) { plot.color('rgba(40,160,60,0.7)'); plot.line(0, N - 1, xmax, N - 1); }
+    if (fermi) plot.theory(() => { plot.color('rgba(40,160,60,0.7)'); plot.line(0, N - 1, xmax, N - 1); });
     const h = BF.meanHist(s);
     plot.color('rgba(181,40,30,0.55)'); for (let i = 0; i < ymax; i++) if (h[i] > 0) plot.bar(0, h[i], i + 0.35, i - 0.35);
-    plot.ctx.setLineDash([3, 3]); plot.color('#888'); plot.lineWidth(1.5); plot.polyline(Array.from(gc.n.subarray(0, Math.ceil(ymax))), Array.from({ length: Math.ceil(ymax) }, (_, i) => i)); plot.ctx.setLineDash([]);
-    plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(Array.from(can.subarray(0, Math.ceil(ymax))), Array.from({ length: Math.ceil(ymax) }, (_, i) => i)); plot.lineWidth(1);
+    plot.theory(() => {
+      plot.ctx.setLineDash([3, 3]); plot.color('#888'); plot.lineWidth(1.5); plot.polyline(Array.from(gc.n.subarray(0, Math.ceil(ymax))), Array.from({ length: Math.ceil(ymax) }, (_, i) => i)); plot.ctx.setLineDash([]);
+      plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(Array.from(can.subarray(0, Math.ceil(ymax))), Array.from({ length: Math.ceil(ymax) }, (_, i) => i));
+    });
     plot.color(fermi ? '#c87814' : '#1f4e9c');
     for (let i = 0; i < ymax; i++) for (let k = 0; k < s.occ[i]; k++) plot.disk(0.1 + 0.18 * k * (xmax / 2), i, 0.012 * xmax * 4);
     plot.end();

@@ -74,7 +74,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const dx = 2 / (L - 1);
     plot.color('rgba(181,40,30,0.7)');
     if (state.nEma) for (let i = 0; i < L; i++) plot.bar(xs[i] - dx / 2, xs[i] + dx / 2, p[i]);
-    plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(Array.from(xs), Array.from(q)); plot.lineWidth(1);
+    plot.theory(() => { plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(Array.from(xs), Array.from(q)); });
     plot.end();
     const n = Math.round((state.nEma ?? 0) * state.N); // effective samples in the moving average
     const c2 = (state.nEma ?? 0) > 20 ? W.chi2Reduced(p, q, n) : NaN;

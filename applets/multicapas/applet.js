@@ -65,7 +65,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     let imax = 0; for (let i = 1; i < R.length; i++) if (R[i] > R[imax]) imax = i;
     let lo = imax, hi = imax; while (lo > 0 && R[lo] > R[imax] / 2) lo--; while (hi < R.length - 1 && R[hi] > R[imax] / 2) hi++;
     pR.setScales(ls[0], ls[ls.length - 1], 0, 1.05); pR.clear();
-    pR.color('rgba(40,160,60,0.8)'); pR.line(lb, 0, lb, 1.05);
+    pR.theory(() => { pR.color('rgba(40,160,60,0.8)'); pR.line(lb, 0, lb, 1.05); });
     pR.color('rgba(181,40,30,0.9)'); pR.lineWidth(2); pR.polyline(ls, R); pR.lineWidth(1);
     pR.end();
     pS.clear(); const nShow = Math.min(2 * N, 24), hgt = 0.8 / nShow;

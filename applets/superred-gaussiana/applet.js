@@ -58,7 +58,7 @@ export function mount(root, { root: base = '../..' } = {}) {
   function step() { const v = pS.get() - 0.25; if (v < 0.5) { loop.pause(); return; } pS.set(v); compute(); }
   function draw() {
     pT.setScales(-2, 2, 0, 1.05); pT.clear();
-    pT.color('rgba(31,78,156,0.7)'); pT.polyline(Es, Tu); pT.color('rgba(181,40,30,0.9)'); pT.lineWidth(2); pT.polyline(Es, Tg); pT.lineWidth(1);
+    pT.theory(() => { pT.color('rgba(31,78,156,0.7)'); pT.polyline(Es, Tu); }); pT.color('rgba(181,40,30,0.9)'); pT.lineWidth(2); pT.polyline(Es, Tg); pT.lineWidth(1);
     pT.end();
     const n = eg.length, bg = GS.barriers(eg); pp.setScales(0, n, -0.3, pE0.get() * 1.15); pp.clear();
     pp.color('#999'); pp.line(0, 0, n, 0);

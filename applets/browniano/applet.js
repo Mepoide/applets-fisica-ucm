@@ -89,7 +89,8 @@ export function mount(root, { root: base = '../..' } = {}) {
       const ymax = Math.max(1, ...m.msd) * 1.1, tmax = m.t[m.t.length - 1] || 1;
       plot.setScales(0, tmax, 0, ymax); plot.clear();
       plot.color('#ddd'); plot.line(0, (L / 8) ** 2, tmax, (L / 8) ** 2); plot.line(0, (L / 3) ** 2, tmax, (L / 3) ** 2);
-      const De = B.enskogD(state); plot.color('#aaa'); plot.line(0, 0, tmax, 4 * De * tmax);
+      plot.theory(() => { const De = B.enskogD(state); plot.color('#aaa'); plot.line(0, 0, tmax, 4 * De * tmax); });
+      // the fitted line is an analysis of the measured data, not a prediction: always visible
       if (Number.isFinite(fit.D)) { plot.color('#1f4e9c'); plot.lineWidth(2); plot.line(0, 0, tmax, 4 * fit.D * tmax); plot.lineWidth(1); }
       plot.color('rgba(181,40,30,0.85)'); plot.lineWidth(2); if (m.t.length > 1) plot.polyline(m.t, m.msd); plot.lineWidth(1);
       plot.end();

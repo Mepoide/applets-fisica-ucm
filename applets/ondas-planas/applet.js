@@ -58,7 +58,7 @@ export function mount(root, { root: base = '../..' } = {}) {
   function draw() {
     const Emax = Math.max(...B.map((b) => b[Math.min(nb, b.length) - 1])) * 1.05 + 1;
     bands.setScales(-1, 1, Math.min(0, -V0 * 1.05), Emax); bands.clear();
-    bands.color('#bbb'); for (let l = -3; l <= 3; l++) bands.polyline(ks, ks.map((k) => (k + 2 * l) ** 2));
+    bands.theory(() => { bands.color('#bbb'); for (let l = -3; l <= 3; l++) bands.polyline(ks, ks.map((k) => (k + 2 * l) ** 2)); });
     bands.color('rgba(181,40,30,0.9)'); bands.lineWidth(2);
     for (let j = 0; j < Math.min(nb, 2 * M + 1); j++) bands.polyline(ks, B.map((b) => b[j]));
     bands.lineWidth(1); bands.end();

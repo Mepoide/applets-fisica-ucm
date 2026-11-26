@@ -66,7 +66,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     const pmax = Math.max(...d.g, ...d.p) * 1.15 || 1;
     hist.setScales(state.lo, state.hi, 0, pmax); hist.clear();
     hist.color('rgba(181,40,30,0.7)'); for (let b = 0; b < state.nb; b++) if (d.p[b] > 0) hist.bar(state.lo + b * state.width, state.lo + (b + 1) * state.width, d.p[b]);
-    hist.color('#1f4e9c'); hist.lineWidth(2); hist.polyline(Array.from(d.x), Array.from(d.g)); hist.lineWidth(1);
+    hist.theory(() => { hist.color('#1f4e9c'); hist.lineWidth(2); hist.polyline(Array.from(d.x), Array.from(d.g)); });
     hist.end();
     const st = T.stats(state), c2 = state.n > 200 ? T.chi2(state) : NaN;
     ui.readout.textContent = i18n.t('tlc.readout', { n: state.n, mean: Number.isNaN(st.mean) ? '–' : st.mean.toFixed(3), mu: state.mu.toFixed(3), var: Number.isNaN(st.variance) ? '–' : st.variance.toFixed(3), var0: (state.sd ** 2).toFixed(3), chi2: Number.isNaN(c2) ? '–' : c2.toFixed(2) });

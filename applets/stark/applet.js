@@ -67,10 +67,10 @@ export function mount(root, { root: base = '../..' } = {}) {
     const vmax = ST.vOf(200e3, a), emin = Math.min(ST.perturbative(vmax), ...curve.map((p) => p.e1)) * E0;
     pE.setScales(0, 200, Math.min(emin * 1.05, 0), Math.PI ** 2 * E0 * 1.08); pE.clear();
     pE.color('#999'); pE.line(0, 0, 200, 0);
-    const Fs = Array.from({ length: 100 }, (_, i) => 200 * i / 99); pE.color('rgba(181,40,30,0.9)'); pE.polyline(Fs, Fs.map((f) => ST.perturbative(ST.vOf(f * 1000, a)) * E0));
+    const Fs = Array.from({ length: 100 }, (_, i) => 200 * i / 99); pE.theory(() => { pE.color('rgba(181,40,30,0.9)'); pE.polyline(Fs, Fs.map((f) => ST.perturbative(ST.vOf(f * 1000, a)) * E0)); });
     if (curve.length > 1) { pE.color('rgba(31,78,156,0.9)'); pE.lineWidth(2); pE.polyline(curve.map((p) => p.F), curve.map((p) => p.e1 * E0)); pE.lineWidth(1); }
     // oscillator strength on a secondary scale at the bottom 25%
-    const fy = (f) => pE.ymin + (pE.ymax - pE.ymin) * 0.25 * f; pE.color('rgba(40,160,60,0.8)'); if (curve.length > 1) pE.polyline(curve.map((p) => p.F), curve.map((p) => fy(p.f))); pE.ctx.setLineDash([3, 3]); pE.line(0, fy(ST.F12_0), 200, fy(ST.F12_0)); pE.ctx.setLineDash([]);
+    const fy = (f) => pE.ymin + (pE.ymax - pE.ymin) * 0.25 * f; pE.color('rgba(40,160,60,0.8)'); if (curve.length > 1) pE.polyline(curve.map((p) => p.F), curve.map((p) => fy(p.f))); pE.theory(() => { pE.color('rgba(40,160,60,0.8)'); pE.ctx.setLineDash([3, 3]); pE.line(0, fy(ST.F12_0), 200, fy(ST.F12_0)); });
     pE.color('#222'); pE.line(F, pE.ymin, F, pE.ymax);
     pE.end();
     const f = ST.oscillatorStrength(sol);

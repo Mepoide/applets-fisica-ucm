@@ -2,7 +2,7 @@
 
 **ES.** Reescritura completa del curso **Experimentos Interactivos en Sistemas Físicos Complejos**
 (UCM, 2002-2003; R. Brito y F. Domínguez-Adame): sus cuatro secciones y 42 experimentos, más los
-3 applets del Trabajo Académicamente Dirigido de 2003, en HTML + JavaScript + Canvas, en una sola
+3 applets del Trabajo Académicamente Dirigido de 2003 y 3 experimentos nuevos (2026), en HTML + JavaScript + Canvas, en una sola
 página con portada, navegación lateral y páginas de presentación, bibliografía, enlaces y créditos.
 En cada experimento la **ecuación que gobierna el sistema se muestra junto a la simulación con sus
 símbolos sustituidos por los valores medidos** en tiempo real, con la definición de cada magnitud
@@ -10,7 +10,7 @@ debajo, y la predicción teórica se dibuja sobre los datos. Sin dependencias ni
 
 **EN.** Complete rewrite of the course **Interactive Experiments in Complex Physical Systems**
 (UCM, 2002-2003; R. Brito and F. Domínguez-Adame): its four sections and 42 experiments, plus the
-3 applets of the 2003 TAD, in HTML + JavaScript + Canvas, on one page with a landing hero, a
+3 applets of the 2003 TAD and 3 new experiments (2026), in HTML + JavaScript + Canvas, on one page with a landing hero, a
 persistent sidebar and presentation, bibliography, links and credits pages. In every experiment the
 **governing equation is shown next to the simulation with its symbols replaced by the measured
 values** in real time, each quantity defined underneath, and the theoretical prediction is drawn
@@ -23,7 +23,7 @@ over the data. No dependencies, no build step: just serve the folder.
 
 ```bash
 npm run serve          # http://localhost:8080  (python3 -m http.server)
-npm test               # 127 physics/unit tests (node:test)
+npm test               # 137 physics/unit tests (node:test)
 npm run test:browser   # Playwright smoke: standalone pages, course home, sections, routes, mobile nav; screenshots
 BASE_URL=https://mepoide.github.io/applets-fisica-ucm node tests/browser/smoke.mjs   # deployed site
 node tests/browser/smoke.mjs kac ising            # only some slugs
@@ -68,6 +68,8 @@ standalone page to embed.
 | 10 | `#/maxwell` | Discos duros y distribución de Maxwell | Hard disks and the Maxwell distribution |
 | 11 | `#/pila-arena` | Pila de arena y criticalidad autoorganizada | Sandpile and self-organized criticality |
 | 12 | `#/von-karman` | Gas reticular con obstáculo: calle de Von Kármán | Lattice gas with an obstacle: Von Kármán street |
+| 13 (2026) | `#/trinquete` | Trinquete browniano intermitente | Flashing Brownian ratchet |
+| 14 (2026) | `#/parrondo` | Juegos de Parrondo | Parrondo's games |
 
 ### Física del Estado Sólido / Solid State Physics (`#/s/fes`)
 
@@ -100,11 +102,20 @@ standalone page to embed.
 | 8 | `#/superred-enlace-fuerte` | Aproximación de enlace fuerte a las superredes | Tight-binding approximation to superlattices |
 | 9 | `#/superred-gaussiana` | Superredes gaussianas de GaAs-AlGaAs | Gaussian GaAs-AlGaAs superlattices |
 | 10 | `#/absorcion-2d` | Absorción óptica en sistemas bidimensionales | Optical absorption in two-dimensional systems |
+| 11 (2026) | `#/paquete-ondas` | Efecto túnel de un paquete de ondas | Tunnelling of a wave packet |
+
+Los marcados (2026) son experimentos nuevos, propuestos en el análisis didáctico y sin applet original. / Those marked (2026) are new experiments from the didactic analysis, with no original applet.
 
 Los experimentos 2 y 8 de Física Estadística son los mismos que 1 y 2 de Sistemas fuera del
 Equilibrio (el curso original también los compartía); `macro` reutiliza la vista de ventana de
 `irreversibilidad`. Las páginas `applets/onda-lgca`, `applets/modos-lineales` y
 `applets/fluctuaciones` siguen existiendo como applets independientes incrustados en otros.
+
+## Para el aula / In the classroom
+
+- **Predice primero / Predict first.** Botón en la cabecera del curso. Con él activo, cada experimento abre con la teoría oculta (curvas de predicción e indicadores de acuerdo) y un cuadro para escribir la predicción; "Mostrar teoría" la revela y conserva lo escrito. Se recuerda en el navegador. / Header toggle: each experiment opens with the theory hidden and a box for the student's prediction.
+- **Descargar datos (CSV) / Download data (CSV).** Bajo cada gráfica con ejes: las series dibujadas en ese instante, marcadas como `datos` o `teoria`, con el título, los parámetros y la fecha. / Under every plot with axes: the series currently drawn, tagged data or theory.
+- **Estadísticas de uso / Usage statistics.** Anónimas y sin cookies con GoatCounter; panel público en <https://mepoide.goatcounter.com>. No se cuenta nada en local ni desde navegadores automatizados. / Anonymous and cookieless; nothing is counted locally or from automated browsers.
 
 ## Estructura / Layout
 
@@ -113,6 +124,8 @@ index.html                 shell del curso: portada (Ising en vivo), barra later
 lib/shell.js               enrutado por hash (#/, #/<page>, #/s/<sec>, #/<slug>), import() dinámico, montaje/desmontaje
 lib/registry.js            SECTIONS, REGISTRY (número por sección, título ES/EN, ruta del módulo, marca TAD), PAGES
 lib/hero.js                portada: Ising 2D Metrópolis a T_c sobre canvas
+lib/predict.js             modo "predice primero": estado de la teoría oculta/revelada
+lib/analytics.js           estadísticas anónimas (GoatCounter): rutas del curso, páginas sueltas y eventos
 lib/liveeq.js              panel de ecuación viva (KaTeX con huecos \htmlId actualizables, definiciones, indicadores, etiqueta A/B/C del tipo de comparación)
 lib/page.js                esqueleto de applet, página suelta, redimensionado
 lib/docs.js                teoría en secciones desplegables (marked + KaTeX)
@@ -152,7 +165,7 @@ de la autoría: <http://valbuena.fis.ucm.es/expint/html/desarrollado.html>. Cont
 | Base: `CanonicaApplet` y librería de dibujo `CuadroMath`, `GraficoAuxiliar`, `VentanaAuxiliar` | Mario Castro | jul. 2002 |
 | Applets Java del TAD: pila de arena, Maxwell, modos lineales, autocorrelación, familia FHP (onda sonora, Von Kármán) | Mario Encinar | feb.–jun. 2003 |
 | Applets Java del curso (`KACApplet`, `HardDisksApplet`, `ejerc1`–`ejerc6`…), solo bytecode en el servidor | Mario Castro, Pedro Hidalgo | 2002 |
-| Este repositorio: shell, 43 applets JavaScript, módulos compartidos, fichas, tests | Mario Encinar, con Claude (Anthropic) | 2026 |
+| Este repositorio: shell, 46 applets JavaScript, módulos compartidos, fichas, tests | Mario Encinar, con Claude (Anthropic) | 2026 |
 
 **EN.** Original course contents: Ricardo Brito (UCM; *Statistical Physics* and *Non-equilibrium
 Systems*, with J. M. R. Parrondo) and Francisco Domínguez-Adame (UCM; *Solid State Physics* and

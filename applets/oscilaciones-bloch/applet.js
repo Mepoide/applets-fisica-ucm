@@ -57,8 +57,10 @@ export function mount(root, { root: base = '../..' } = {}) {
     ppsi.end();
     const h = s.history, tmax = Math.max(20, s.t * 1.05), rmax = Math.max(10, ...h.map((v) => v[2])) * 1.1;
     pr.setScales(0, tmax, 0, Math.min(rmax, N)); pr.clear();
-    pr.ctx.setLineDash([4, 4]); pr.color('#1f4e9c'); pr.line(0, 0, tmax, Math.min(N, B.freeRadius(1, tmax))); pr.ctx.setLineDash([]);
-    if (s.F > 0) { pr.color('rgba(40,160,60,0.7)'); for (let k = 1; k * B.blochPeriod(s.F) < tmax; k++) pr.line(k * B.blochPeriod(s.F), 0, k * B.blochPeriod(s.F), N); }
+    pr.theory(() => {
+      pr.ctx.setLineDash([4, 4]); pr.color('#1f4e9c'); pr.line(0, 0, tmax, Math.min(N, B.freeRadius(1, tmax))); pr.ctx.setLineDash([]);
+      if (s.F > 0) { pr.color('rgba(40,160,60,0.7)'); for (let k = 1; k * B.blochPeriod(s.F) < tmax; k++) pr.line(k * B.blochPeriod(s.F), 0, k * B.blochPeriod(s.F), N); }
+    });
     pr.color('rgba(181,40,30,0.9)'); pr.lineWidth(2); if (h.length > 1) pr.polyline(h.map((v) => v[0]), h.map((v) => v[2])); pr.lineWidth(1);
     pr.end();
     const r = h.length ? h[h.length - 1][2] : 0, rf = B.freeRadius(1, s.t), TB = B.blochPeriod(s.F);

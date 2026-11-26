@@ -68,8 +68,10 @@ export function mount(root, { root: base = '../..' } = {}) {
     const mode = pMode.get(), ys = Array.from(acc, (v) => (cnt ? v / cnt : NaN));
     if (mode === 'E') {
       main.xlabel = 'E'; main.ylabel = '⟨ln T⟩'; main.setScales(0, Emax, Math.min(-1, ...ys.filter(Number.isFinite)) * 1.05 || -1, 0.5); main.clear();
-      const edges = D.bandEdges(pA.get(), 1, 0.001, Emax); main.color('rgba(31,78,156,0.12)');
-      for (let i = 0; i + 1 <= edges.length; i += 2) { const a = edges[i], b = edges[i + 1] ?? Emax; if (D.inBand(0.5 * (a + b), pA.get(), 1)) main.bar(a, b, 0.5, main.ymin); }
+      main.theory(() => {
+        const edges = D.bandEdges(pA.get(), 1, 0.001, Emax); main.color('rgba(31,78,156,0.12)');
+        for (let i = 0; i + 1 <= edges.length; i += 2) { const a = edges[i], b = edges[i + 1] ?? Emax; if (D.inBand(0.5 * (a + b), pA.get(), 1)) main.bar(a, b, 0.5, main.ymin); }
+      });
       main.color('rgba(181,40,30,0.9)'); main.lineWidth(1.5); if (cnt) main.polyline(Xs, ys); main.lineWidth(1);
     } else {
       main.xlabel = 'N'; main.ylabel = '⟨ln T⟩'; main.setScales(0, pN.get(), Math.min(-1, ...ys.filter(Number.isFinite)) * 1.05 || -1, 0.5); main.clear();

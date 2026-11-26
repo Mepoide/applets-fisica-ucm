@@ -60,8 +60,8 @@ export function mount(root, { root: base = '../..' } = {}) {
     const cols = ['rgba(181,40,30,0.9)', 'rgba(220,130,20,0.9)', 'rgba(31,78,156,0.9)', 'rgba(40,160,60,0.9)', 'rgba(140,60,160,0.9)'];
     for (let i = 0; i < 5; i++) {
       const pts = curve.filter((p) => p.cmp[i]); if (!pts.length) continue;
-      pl.ctx.setLineDash([4, 4]); pl.color(cols[i]); pl.polyline(pts.map((p) => p.a), pts.map((p) => p.cmp[i].E1)); pl.ctx.setLineDash([]);
-      const p2 = pts.filter((p) => !Number.isNaN(p.cmp[i].E2)); pl.lineWidth(2); pl.polyline(p2.map((p) => p.a), p2.map((p) => p.cmp[i].E2)); pl.lineWidth(1);
+      pl.theory(() => { pl.ctx.setLineDash([4, 4]); pl.color(cols[i]); pl.polyline(pts.map((p) => p.a), pts.map((p) => p.cmp[i].E1)); });
+      const p2 = pts.filter((p) => !Number.isNaN(p.cmp[i].E2)); pl.color(cols[i]); pl.lineWidth(2); pl.polyline(p2.map((p) => p.a), p2.map((p) => p.cmp[i].E2)); pl.lineWidth(1);
     }
     pl.color('#222'); pl.line(a, 0, a, sys.V0 * 1.1);
     pl.end();

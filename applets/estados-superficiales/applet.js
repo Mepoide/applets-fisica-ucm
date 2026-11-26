@@ -42,7 +42,7 @@ export function mount(root, { root: base = '../..' } = {}) {
   const spec = new Plot(ui.canvas.spec, { axes: true, xlabel: '', ylabel: 'E' });
   const wf = new Plot(ui.canvas.wf, { axes: true, xlabel: 'z / a', ylabel: 'ψ' });
   const eq = liveEquation(ui.panel, {
-    title: 'eq.title',
+    title: 'eq.title', kind: 'B',
     equations: [
       { tex: 'V(z) = \\htmlId{P}{P}\\sum_{n\\ge1}\\delta(z + n\\htmlId{a}{a})\\ (z<0),\\qquad V(z) = \\htmlId{V0}{V_0}\\ (z>0)', slots: { P: { label: 'sup.eq.P' }, a: { label: 'sup.eq.a' }, V0: { label: 'sup.eq.V0' } } },
       { tex: '\\cos ka = \\cos qa + \\frac{P}{2q}\\sin qa;\\quad \\text{gap: } k = \\frac{n\\pi}{a} + i\\mu;\\qquad E_s = \\htmlId{Es}{E_s},\\ \\kappa = \\htmlId{kappa}{\\kappa}', slots: { Es: { label: 'sup.eq.Es' }, kappa: { label: 'sup.eq.kappa' } } },
@@ -65,10 +65,12 @@ export function mount(root, { root: base = '../..' } = {}) {
   function step() { const v = Math.min(60, pV.get() + 0.5); pV.set(v); compute(); if (v >= 60) loop.pause(); }
   function draw() {
     spec.setScales(0, 1, Emin, V0 * 1.05); spec.clear();
-    const edges = SS.bandEdges(P, a, Emin, V0 * 1.05);
-    spec.color('rgba(31,78,156,0.15)');
-    const pts = [Emin, ...edges, V0 * 1.05];
-    for (let i = 0; i + 1 < pts.length; i++) if (SS.inBand(0.5 * (pts[i] + pts[i + 1]), P, a)) spec.bar(0.1, 0.9, pts[i + 1], pts[i]);
+    spec.theory(() => {
+      const edges = SS.bandEdges(P, a, Emin, V0 * 1.05);
+      spec.color('rgba(31,78,156,0.15)');
+      const pts = [Emin, ...edges, V0 * 1.05];
+      for (let i = 0; i + 1 < pts.length; i++) if (SS.inBand(0.5 * (pts[i] + pts[i + 1]), P, a)) spec.bar(0.1, 0.9, pts[i + 1], pts[i]);
+    });
     spec.color('rgba(40,160,60,0.8)'); spec.line(0, V0, 1, V0);
     evs.forEach((E, i) => { spec.color(gapIdx.includes(i) ? 'rgba(181,40,30,0.95)' : 'rgba(31,78,156,0.6)'); spec.lineWidth(gapIdx.includes(i) ? 2.5 : 1); spec.line(0.15, E, 0.85, E); });
     spec.lineWidth(1);

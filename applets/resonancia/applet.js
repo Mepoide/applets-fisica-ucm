@@ -86,7 +86,7 @@ export function mount(root, { root: base = '../..' } = {}) {
       const pts = sweepData.points;
       plot.xlabel = 'log10 kT'; plot.ylabel = 'A_ω';
       plot.setScales(-1, 0.7, 0, Math.max(0.5, ...pts.map((p) => p.amp)) * 1.15); plot.clear();
-      plot.color('rgba(40,160,60,0.7)'); plot.line(Math.log10(sweepData.kTr), 0, Math.log10(sweepData.kTr), 10);
+      plot.theory(() => { plot.color('rgba(40,160,60,0.7)'); plot.line(Math.log10(sweepData.kTr), 0, Math.log10(sweepData.kTr), 10); });
       plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(pts.map((p) => Math.log10(p.kT)), pts.map((p) => p.amp)); plot.lineWidth(1);
       plot.color('rgba(181,40,30,0.85)'); for (const p of pts) plot.disk(Math.log10(p.kT), p.amp, 0.02);
       plot.end();
@@ -100,7 +100,7 @@ export function mount(root, { root: base = '../..' } = {}) {
     // minimum position (theory) over the window
     const xs = [], ys = [];
     for (let i = 0; i <= 400; i++) { const tt = from + win * i / 400; xs.push(tt); ys.push(R.minimumPosition(state.A, state.omega, tt)); }
-    plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(xs, ys); plot.lineWidth(1);
+    plot.theory(() => { plot.color('#1f4e9c'); plot.lineWidth(2); plot.polyline(xs, ys); });
     const stride = Math.max(1, Math.floor(n / 800)), sx = [], sy = [];
     for (let i = 0; i < n; i += stride) { const tt = t - n + i; if (tt >= from) { sx.push(tt); sy.push(s[i]); } }
     plot.color('rgba(181,40,30,0.85)'); if (sx.length > 1) plot.polyline(sx, sy);
