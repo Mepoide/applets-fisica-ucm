@@ -8,7 +8,7 @@ import { chromium } from 'playwright-core';
 import { readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 
-const PORT = 8123;
+const PORT = Number(process.env.SMOKE_PORT || 8123);
 const BASE = (process.env.BASE_URL || `http://127.0.0.1:${PORT}`).replace(/\/$/, '');
 const root = new URL('../../', import.meta.url).pathname;
 const slugs = process.argv.slice(2).length ? process.argv.slice(2)
@@ -142,6 +142,58 @@ for (const slug of slugs) {
   const okOv = ovHome <= 0 && wide.length === 0;
   console.log(`${okOv ? 'OK  ' : 'FAIL'} mobile overflow home=${ovHome}px routes=${mobileRoutes.length} wide=[${wide.join(' ')}]`);
   if (!okOv) failures++;
+  await page.close();
+}
+// Predict-first mode and CSV export, and every type-B/C experiment draws a theory layer.
+{
+  const page = await browser.newPage({ viewport: { width: 1280, height: 900 }, acceptDownloads: true });
+  const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  const slugsBC = []; const noTheory = [];
+  await page.goto(`${BASE}/index.html#/`, { waitUntil: 'networkidle' });
+  const allRoutes = REGISTRY.filter((r) => slugs.includes(r.slug) || !process.argv.slice(2).length);
+  const theoryRoutes = allRoutes.length ? allRoutes : REGISTRY.slice(0, 1);
+  for (const r of theoryRoutes) {
+    await page.evaluate((h) => { location.hash = h; }, `#/${r.slug}`);
+    await page.waitForSelector('button.primary', { timeout: 15000 }).catch(() => {});
+    await page.waitForTimeout(400);
+    const info = await page.evaluate(() => {
+      const kind = document.querySelector('.eq-kind')?.className.match(/kind-(\w)/)?.[1] ?? null;
+      document.querySelector('.loopctl button.primary')?.click();
+      return kind;
+    });
+    await page.waitForTimeout(900);
+    const calls = await page.evaluate(() => [...document.querySelectorAll('canvas.plot')].reduce((a, c) => a + (c.__plot?.theoryCalls ?? 0), 0));
+    if (info === 'b' || info === 'c') { slugsBC.push(r.slug); if (calls === 0) noTheory.push(r.slug); }
+  }
+  const okT = noTheory.length === 0;
+  console.log(`${okT ? 'OK  ' : 'FAIL'} theory layer in B/C experiments ${slugsBC.length - noTheory.length}/${slugsBC.length} missing=[${noTheory.join(' ')}]`);
+  if (!okT) failures++;
+  // predict-first round trip
+  const slug = theoryRoutes[0].slug;
+  await page.evaluate(() => localStorage.setItem('predict-first', '1'));
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForTimeout(200);
+  await page.evaluate((h) => { location.hash = h; }, `#/${slug}`);
+  await page.waitForSelector('.predict-box button.reveal', { timeout: 15000 });
+  const hiddenBefore = await page.evaluate(() => document.querySelector('.liveeq')?.classList.contains('theory-hidden'));
+  await page.fill('.predict-box textarea', 'Mi predicción de prueba');
+  await page.click('.predict-box button.reveal'); await page.waitForTimeout(300);
+  const after = await page.evaluate(() => ({ hidden: document.querySelector('.liveeq')?.classList.contains('theory-hidden'), kept: document.querySelector('.predict-box textarea')?.readOnly === true }));
+  await page.evaluate(() => localStorage.setItem('predict-first', '0'));
+  const okP = hiddenBefore === true && after.hidden === false && after.kept === true;
+  console.log(`${okP ? 'OK  ' : 'FAIL'} predict-first hiddenBefore=${hiddenBefore} revealed=${!after.hidden} predictionKept=${after.kept}`);
+  if (!okP) failures++;
+  // CSV download from the first plot with axes
+  await page.evaluate(() => { location.hash = '#/'; }); await page.waitForTimeout(200);
+  await page.evaluate((h) => { location.hash = h; }, `#/${slug}`);
+  await page.waitForSelector('button.csv:not([hidden])', { timeout: 15000 });
+  await page.click('.loopctl button.primary'); await page.waitForTimeout(800);
+  const [dl] = await Promise.all([page.waitForEvent('download'), page.click('button.csv:not([hidden])')]);
+  const { readFileSync } = await import('node:fs');
+  const text = readFileSync(await dl.path(), 'utf8');
+  const rows = text.split('\n').filter((l) => /^\d+,(datos|teoria),/.test(l)).length;
+  const okC = /serie,capa,tipo,color,x,y/.test(text) && rows > 0 && errors.length === 0;
+  console.log(`${okC ? 'OK  ' : 'FAIL'} csv file=${dl.suggestedFilename()} rows=${rows} errors=${errors.length}`);
+  if (!okC) failures++;
   await page.close();
 }
 // Analytics: no request ever reaches GoatCounter from tests; with the ?gctest hook and a stubbed
