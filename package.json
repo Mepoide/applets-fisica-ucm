@@ -1,6 +1,6 @@
 {
   "name": "applets-fisica-ucm",
-  "version": "0.1.0",
+  "version": "1.2.0",
   "description": "Applets de física estadística y sistemas complejos (UCM) portados a navegadores actuales / Statistical physics and complex systems applets ported to modern browsers",
   "type": "module",
   "private": true,

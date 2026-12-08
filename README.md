@@ -23,16 +23,34 @@ over the data. No dependencies, no build step: just serve the folder.
 
 ```bash
 npm run serve          # http://localhost:8080  (python3 -m http.server)
-npm test               # 137 physics/unit tests (node:test)
+npm test               # 140 physics/unit tests (node:test)
 npm run test:browser   # Playwright smoke: standalone pages, course home, sections, routes, mobile nav; screenshots
 BASE_URL=https://mepoide.github.io/applets-fisica-ucm node tests/browser/smoke.mjs   # deployed site
 node tests/browser/smoke.mjs kac ising            # only some slugs
 ```
 
-Rutas / routes: `#/` portada · `#/presentacion`, `#/bibliografia`, `#/enlaces`, `#/creditos` ·
+Rutas / routes: `#/` portada · `#/presentacion`, `#/bibliografia`, `#/enlaces`, `#/creditos`, `#/novedades` ·
 `#/s/<sección>` índice de sección · `#/<slug>` experimento. Cada experimento también existe como
 página suelta para incrustar (`applets/<slug>/index.html`). Every experiment also exists as a
 standalone page to embed.
+
+## Versiones / Releases
+
+Lo que cambia en cada versión se cuenta en la página **Novedades** del sitio
+([ES](docs/es/curso/novedades.md), [EN](docs/en/curso/novedades.md)); el número de versión se ve en
+la cabecera. Numeración `X.Y.Z`: `X` cambia con la estructura del curso, `Y` con experimentos o
+funciones nuevas, `Z` con arreglos. The site's **What's new** page lists every release; the header
+shows the version.
+
+Para publicar una versión / to cut a release:
+
+1. Añadir la sección `## X.Y.Z · AAAA-MM-DD` al principio de `docs/es/curso/novedades.md` y de
+   `docs/en/curso/novedades.md`.
+2. Poner el mismo número en `package.json` y en `lib/version.js`. `npm test` falla si los cuatro
+   no coinciden.
+3. Fusionar en `main` y etiquetar: `git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z`.
+4. Publicar en GitHub con el texto de esa sección:
+   `gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <sección en inglés>`.
 
 ## Experimentos / Experiments
 
