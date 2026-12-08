@@ -178,6 +178,18 @@ El código Java original está congelado, sin modificar, en la rama
 [`legacy-java`](https://github.com/Mepoide/applets-fisica-ucm/tree/legacy-java). The original
 Java code is frozen on the `legacy-java` branch.
 
+## Licencia / License
+
+**ES.** El código JavaScript, las fichas y las pruebas de la rama `main` se publican bajo la
+licencia [MIT](LICENSE). La licencia no cubre el código Java original de la rama `legacy-java`
+ni los materiales históricos de [`docs/contexto/tad/`](docs/contexto/tad/), que siguen siendo de
+sus autores.
+
+**EN.** The JavaScript code, sheets and tests on the `main` branch are released under the
+[MIT](LICENSE) licence. It does not cover the original Java code on the `legacy-java` branch or
+the historical materials in [`docs/contexto/tad/`](docs/contexto/tad/), which remain their
+authors' own.
+
 ## Documentación / Documentation
 
 - Fichas por experimento / per-experiment sheets: [`docs/es/`](docs/es/), [`docs/en/`](docs/en/) (también desplegadas bajo cada simulación / also expanded under each simulation).
